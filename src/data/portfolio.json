@@ -1,34 +1,64 @@
 {
-    "portfolio": [
-        {
-            "cover": "/portfolio/1/one.png",
-            "title": "GGWP",
-            "description": "React, JSX, Tailwind, Jest",
-            "url": "http://google.com"
-        },
-        {
-            "cover": "/portfolio/1/one.png",
-            "title": "GGWP",
-            "description": "React, JSX, Tailwind, Jest",
-            "url": "http://google.com"
-        },
-        {
-            "cover": "/portfolio/1/one.png",
-            "title": "GGWP",
-            "description": "React, JSX, Tailwind, Jest",
-            "url": "http://google.com"
-        },
-        {
-            "cover": "/portfolio/1/one.png",
-            "title": "GGWP",
-            "description": "React, JSX, Tailwind, Jest",
-            "url": "http://google.com"
-        },
-        {
-            "cover": "/portfolio/1/one.png",
-            "title": "GGWP",
-            "description": "React, JSX, Tailwind, Jest",
-            "url": "http://google.com"
-        }
-    ]
+  "portfolio": [
+    {
+      "id": "hitachi",
+      "company": "Hitachi Energy",
+      "role": "Lead Developer",
+      "period": "Aug – Dec 2026",
+      "category": "Enterprise software",
+      "title": "From spreadsheets to a shared source of truth.",
+      "description": "Led a five-person engineering team building a centralized platform for Asset Performance Library management, replacing Excel tracking across four client implementations.",
+      "metric": "350+",
+      "metricLabel": "asset library features managed",
+      "technologies": [
+        "C# / .NET",
+        "Blazor",
+        "SQL Server",
+        "Docker",
+        "Keycloak"
+      ],
+      "details": [
+        "Designed the relational database and backend services to support asset relationships, version traceability, and efficient queries.",
+        "Built multi-stage Docker images and GitHub Actions pipelines for production, development, and demo environments on a Linux VM.",
+        "Integrated Keycloak with Active Directory for role-based access and detailed audit logging.",
+        "Coordinated sprint planning, technical reviews, and milestone demos with Hitachi Energy stakeholders."
+      ]
+    },
+    {
+      "id": "wisn",
+      "company": "NC State · WISN Lab",
+      "role": "Undergraduate Research Assistant",
+      "period": "Sep – Dec 2026",
+      "category": "Systems research",
+      "title": "Making wireless experiments reproducible.",
+      "description": "Built Python orchestration and data pipelines for a distributed Bluetooth Low Energy testbed, connecting embedded firmware, hardware experiments, and IoT emulator calibration.",
+      "metric": "46",
+      "metricLabel": "nodes in the hardware testbed",
+      "technologies": ["Python", "C", "gRPC", "Bluetooth LE", "Raspberry Pi"],
+      "details": [
+        "Automated experiments across 40 nRF52840 BLE boards and six Raspberry Pi access points under offered loads up to 8,000 events per second.",
+        "Modified C firmware for deterministic beaconing and Python gRPC drivers for discovery, concurrent connections, and benchmarking.",
+        "Built ingestion, schema validation, completeness checks, and synchronized telemetry pipelines.",
+        "Ran 2,000+ read/write latency measurements per test cell to characterize bottlenecks and produce reproducible calibration datasets."
+      ]
+    },
+    {
+      "id": "schaeffler",
+      "company": "Schaeffler Group USA",
+      "role": "Software Developer",
+      "period": "Jun – Dec 2025",
+      "category": "Full-stack development",
+      "title": "Better workflows at a global scale.",
+      "description": "Engineered and maintained an enterprise workflow platform serving 10,000+ internal users across international teams, with a focus on database performance and secure data access.",
+      "metric": "40%",
+      "metricLabel": "reduction in query execution time",
+      "technologies": ["Vue.js", "PHP", "MySQL", "REST APIs", "SSO"],
+      "details": [
+        "Reworked complex MySQL queries and indexing strategies to reduce query execution times by 40%.",
+        "Implemented a REST API with single sign-on, Active Directory, and role-based workgroups for cross-departmental reporting.",
+        "Automated recurring data tasks with stored SQL procedures, saving approximately four hours of manual work each week.",
+        "Standardized development workflows and improved system-wide notifications for global operations."
+      ]
+    }
+  ]
 }

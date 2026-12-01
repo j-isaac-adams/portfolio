@@ -1,131 +1,130 @@
 .home-page {
-  .text-zone {
-    position: absolute;
-    left: 10%;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40%;
-    max-height: 90%;
+  padding-top: 1.75rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.5rem 0 4.5rem;
+}
+.hero .eyebrow {
+  margin-bottom: 1.75rem;
+}
+.heading-tag {
+  display: block;
+  margin-left: -0.8rem;
+  margin-bottom: 0.65rem;
+}
+.hero h1 {
+  font-size: clamp(3.25rem, 5.4vw, 5.4rem);
+  line-height: 1.03;
+  margin-bottom: 0.65rem;
+}
+.hero h1 > span {
+  color: var(--silver);
+}
+.closing-tag {
+  margin: 0.25rem 0 1.25rem -0.8rem;
+}
+.hero-description {
+  font-size: 1.125rem;
+  max-width: 470px;
+  margin-bottom: 1.8rem;
+}
+.hero-note {
+  margin: 1.6rem 0 0;
+  font-size: 0.8125rem;
+}
+.hero-note span {
+  padding: 0 0.6rem;
+  color: #7895a6;
+}
+.recent-work {
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+}
+.recent-work h2 {
+  font-size: 1.6rem;
+}
+.work-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.work-preview {
+  padding: 1rem 1.75rem;
+  text-decoration: none;
+  border-left: 1px solid var(--line);
+  transition: background 0.2s;
+}
+.work-preview:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+.work-preview:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+.work-preview .eyebrow {
+  font-size: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+.work-preview h3 {
+  margin-bottom: 0.4rem;
+}
+.work-preview p {
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+.preview-metric {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: 'Coolvetica', sans-serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.preview-metric span {
+  max-width: 140px;
+  font: 0.8125rem/1.45 Arial, sans-serif;
+  color: var(--muted);
+}
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1rem;
   }
-
-  h1 {
-    color: #fff;
-    font-size: 56px;
-    line-height: 53px;
-    margin: 0;
-    font-family: 'Coolvetica';
-    font-weight: 400;
-    z-index: 1;
-
-
-    &:before {
-      content: '<h1>';
-      font-family: 'La Belle Aurore', cursive;
-      color: #d3d3d3;
-      font-size: 18px;
-      position: absolute;
-      margin-top: -40px;
-      left: -15px;
-      opacity: 0.6;
-    }
-
-    &:after {
-      content: '<h1/>';
-      font-family: 'La Belle Aurore', cursive;
-      color: #d3d3d3;
-      font-size: 18px;
-      position: absolute;
-      margin-top: 30px;
-      margin-left: 20px;
-      animation: fadeIn 1s 1.7s backwards;
-      opacity: 0.6;
-    }
-
-    img {
-      opacity: 0;
-      margin-left: 15px;
-      margin-right: -3px;
-      margin-bottom: -10px;
-      width: 50px;
-      height: 75px;
-      animation: rotateIn 1s linear both;
-      animation-delay: 1s;
-      z-index: 0;
-    }
+  .hero h1 {
+    font-size: clamp(3rem, 5.8vw, 4.3rem);
   }
-
-  h2 {
-    color: #8d8d8d;
-    margin-top: 20px;
-    font-weight: 400;
-    font-size: 11px;
-    font-family: sans-serif;
-    letter-spacing: 3px;
-    animation: fadeIn 1s 1.8s backwards;
-  }
-
-  .flat-button {
-    color: #d3d3d3;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 4px;
-    font-family: sans-serif;
-    text-decoration: none;
-    padding: 10px 18px;
-    border: 1px solid #d3d3d3;
-    margin-top: 25px;
-    float: left;
-    animation: fadeInAnimation 1s 1.8s backwards;
-    white-space: nowrap;
-
-    &:hover {
-      background: #d3d3d3;
-      color: #333;
-    }
+  .work-preview {
+    padding: 1rem;
   }
 }
-
-
-
-@media screen and (max-width: 1200px) {
-  .tags,
-  .home-page h1:before,
-  .home-page h1:after {
-    display: none;
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 0.25rem;
+    padding-bottom: 2.5rem;
   }
-
-  .home-page .text-zone {
-    position: initial;
-    width: 100%;
-    transform: none;
-    padding: 10px;
-    box-sizing: border-box;
+  .hero h1 {
+    font-size: clamp(3rem, 9.5vw, 4.5rem);
   }
-
-  .home-page .flat-button {
-    float: none;
-    display: block;
-    margin: 20px auto 0 auto;
-    width: 124px;
+  .hero .eyebrow {
+    font-size: 0.8125rem;
   }
-
-  .logo-container {
-    position: relative;
-    width: 100px;
-    height: auto;
-    top: 50px;
-    right: 0;
-    box-sizing: border-box;
-    margin: auto;
-    left: 0;
+  .hero-description {
+    max-width: 540px;
   }
-
-  .logo-container svg {
-    position: absolute;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: 0;
-    margin: auto;
+  .work-preview-grid {
+    grid-template-columns: 1fr;
+  }
+  .work-preview,
+  .work-preview:first-child {
+    padding: 1.5rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .work-preview:last-child {
+    border-bottom: 0;
   }
 }

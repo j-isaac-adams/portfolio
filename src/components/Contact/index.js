@@ -1,112 +1,157 @@
-import { useEffect, useState } from 'react'
-import Loader from 'react-loaders'
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
-import AnimatedLetters from '../AnimatedLetters'
 import './index.scss'
 
 const Contact = () => {
-  const [letterClass, setLetterClass] = useState('text-animate')
-  const form = useRef()
-
-  useEffect(() => {
-    return setTimeout(() => {
-      setLetterClass('text-animate-hover')
-    }, 3000)
-  }, [])
-
-  const sendEmail = (e) => {
-    e.preventDefault()
-
-    emailjs.init("3lKVLKfI_7EMKu1x-");
-
-    emailjs
-      .sendForm('service_eddn63z','template_k0c955j',form.current)
-      .then(
-        () => {
-          alert('Message successfully sent!')
-          window.location.reload(false)
-        },
-        () => {
-          alert('Failed to send the message, please try again')
-        }
+  const form = useRef(null)
+  const [status, setStatus] = useState('idle')
+  const sendEmail = async (event) => {
+    event.preventDefault()
+    if (status === 'sending') return
+    setStatus('sending')
+    try {
+      await emailjs.sendForm(
+        'service_eddn63z',
+        'template_k0c955j',
+        form.current,
+        '3lKVLKfI_7EMKu1x-'
       )
+      form.current.reset()
+      setStatus('success')
+    } catch {
+      setStatus('error')
+    }
   }
-
   return (
-    <>
-      <div className="container contact-page">
-        <div className="text-zone">
-          <h1>
-            <AnimatedLetters
-              letterClass={letterClass}
-              strArray={['C', 'o', 'n', 't', 'a', 'c', 't', ' ', 'M', 'e']}
-              idx={15}
-            />
-          </h1>
-          <p>
-            I am interested in freelance opportunities, part-time job opportunites, and internships, please reach out if
-            you feel I would be a good fit for your project/team or if you have any questions.
-          </p>
-          <div className="contact-form">
-            <form ref={form} onSubmit={sendEmail}>
-              <ul>
-                <li className="half">
-                  <input placeholder="Name" type="text" name="name" required />
-                </li>
-                <li className="half">
-                  <input
-                    placeholder="Email"
-                    type="email"
-                    name="email"
-                    required
-                  />
-                </li>
-                <li>
-                  <input
-                    placeholder="Subject"
-                    type="text"
-                    name="subject"
-                    required
-                  />
-                </li>
-                <li>
-                  <textarea
-                    placeholder="Message"
-                    name="message"
-                    required
-                  ></textarea>
-                </li>
-                <li>
-                  <input type="submit" className="flat-button" value="SEND" />
-                </li>
-              </ul>
-            </form>
+    <div className="container contact-page">
+      <header className="page-intro">
+        <p className="eyebrow">Contact / Start a conversation</p>
+        <h1>
+          Good things start
+          <br />
+          with a hello.
+        </h1>
+        <p>
+          Have a software engineering opportunity, a project to discuss, or a
+          question about my work? I’d be glad to connect.
+        </p>
+      </header>
+      <div className="contact-grid">
+        <section className="contact-details" aria-label="Contact details">
+          <h2>Let’s connect.</h2>
+          <p>Send a note here or reach out directly.</p>
+          <a className="email-link" href="mailto:j.isaac.adams@icloud.com">
+            j.isaac.adams@icloud.com
+          </a>
+          <dl>
+            <dt>Based in</dt>
+            <dd>Charlotte / Raleigh, North Carolina</dd>
+            <dt>Find me online</dt>
+            <dd className="contact-social">
+              <a
+                href="https://www.linkedin.com/in/j-isaacadams/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/j-isaac-adams"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub
+              </a>
+            </dd>
+          </dl>
+          <a
+            className="text-link"
+            href={`${process.env.PUBLIC_URL}/JIsaacAdamsResume.pdf`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View my résumé (PDF)
+          </a>
+          <span className="contact-code tags" aria-hidden="true">
+            &lt;let’s build something /&gt;
+          </span>
+        </section>
+        <form
+          className="contact-form"
+          ref={form}
+          onSubmit={sendEmail}
+          aria-label="Send a message"
+          aria-busy={status === 'sending'}
+        >
+          <div className="form-row">
+            <div>
+              <label htmlFor="contact-name">Name</label>
+              <input
+                id="contact-name"
+                name="name"
+                autoComplete="name"
+                placeholder="Your name"
+                required
+                maxLength={120}
+              />
+            </div>
+            <div>
+              <label htmlFor="contact-email">Email</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required
+                maxLength={254}
+              />
+            </div>
           </div>
-        </div>
-        <div className="info-map">
-          Isaac Adams
-          <br />
-          Raleigh / Charlotte, NC
-          <br />
-          United States
-           <br />
-          <br />
-          <span>j.isaac.adams@icloud.com</span>
-        </div>
-        <div className="map-wrap">
-          <MapContainer center={[35.783835, -78.670851]} zoom={15}>
-            <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-            <Marker position={[35.783835, -78.670851]}>
-              <Popup>I am currently studying Computer Science at NC State!</Popup>
-            </Marker>
-          </MapContainer>
-        </div>
+          <label htmlFor="contact-subject">Subject</label>
+          <input
+            id="contact-subject"
+            name="subject"
+            placeholder="What’s on your mind?"
+            required
+            maxLength={200}
+          />
+          <label htmlFor="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            placeholder="Tell me a little about your opportunity or idea…"
+            required
+            rows={6}
+            maxLength={5000}
+          />
+          <div className="form-bottom">
+            <span>All fields are required.</span>
+            <button
+              className="button button-primary"
+              type="submit"
+              disabled={status === 'sending'}
+            >
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+            </button>
+          </div>
+          <div
+            className={`form-status ${status}`}
+            role="status"
+            aria-live="polite"
+          >
+            {status === 'success' &&
+              'Thanks for reaching out. Your message has been sent.'}
+            {status === 'error' && (
+              <>
+                Your message couldn’t be sent. Please try again or{' '}
+                <a href="mailto:j.isaac.adams@icloud.com">email me directly</a>.
+              </>
+            )}
+          </div>
+        </form>
       </div>
-      <Loader type= "line-scale-pulse-out" />
-    </>
+    </div>
   )
 }
-
 export default Contact
