@@ -16,7 +16,17 @@ CI=true npm test -- --watchAll=false
 npm run build
 ```
 
-The existing `npm run deploy` command publishes `build/` to GitHub Pages. Routes use `HashRouter` so direct links and page refreshes work on static hosting without a server rewrite. The `homepage` in `package.json` controls the asset base path; set it to your hosting URL before deploying elsewhere.
+## Deploying to GitHub Pages
+
+The live site is **https://jiadams.com/**. GitHub Pages must use **GitHub Actions** as its source (repository Settings → Pages → Build and deployment).
+
+Push changes to `main` to publish. The `Deploy portfolio to GitHub Pages` workflow installs dependencies, runs the tests, builds the React app, and publishes only `build/`. A failed test or build prevents deployment.
+
+To redeploy the current remote `main` without another commit, use the workflow’s **Run workflow** button on GitHub, or run `npm run deploy` with GitHub CLI authenticated as an account that has write access to this repository. That command does not publish uncommitted local changes. If the CLI selects the wrong account, run `gh auth switch --user j-isaac-adams` first.
+
+Routes use `HashRouter`, so direct links and refreshes work on static hosting without a server rewrite. `homepage` in `package.json` sets the asset base to the custom domain root. `public/CNAME` carries the custom domain into the build. The old `gh-pages` branch is no longer the publishing source.
+
+Do not point Pages at the root of `main`: it contains React source, not the compiled website. Deployment status and errors appear under the repository’s Actions tab.
 
 ## Updating content
 
